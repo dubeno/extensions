@@ -13,6 +13,7 @@
 - 每个条目必须有 `docsUrl`。
 - 输入字段明确写出 `type` 和是否 `required`，不依赖客户端默认值。
 - 本地 stdio 服务默认 `auth.strategy` 为 `none`，需要凭据的服务必须写清认证方式。
+- 传输选项需要指定 MCP 协议版本时写入 `transport.protocol`，例如 `2026-07-28`；安装器会把该字段写入 `opencode.json` 的 `protocol`。
 - 说明 `notes` 必须写明许可证、阶段和局限，尤其是“不是报价”“不是机器安全认证”这类边界。
 
 ## 当前条目

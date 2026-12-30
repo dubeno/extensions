@@ -17,8 +17,8 @@
     "mcp"
   ],
   "popularityRank": 40,
-  "installHint": "git clone https://github.com/snadrus/millwright && cd millwright && make build && 把 ./cncsim 加入 PATH",
-  "notes": "MIT，原型阶段。构建需要 Go 1.22+。不是认证验证器，输出干净不代表允许按下循环启动。材料系数为名义值。",
+  "installHint": "git clone https://github.com/snadrus/millwright && cd millwright && make build && 把 ./cncsim 加入 PATH，并用 scripts/cncsim_mcp_bridge.py 创建 cncsim-mcp 包装脚本",
+  "notes": "MIT，原型阶段。构建需要 Go 1.22+。cncsim mcp 使用 Content-Length 分帧，需要用 cncsim_mcp_bridge.py 转成 OpenCode 使用的换行分帧 JSON-RPC。不是认证验证器，输出干净不代表允许按下循环启动。材料系数为名义值。",
   "connectionOptions": [
     {
       "id": "none",
@@ -26,10 +26,8 @@
       "transport": {
         "kind": "stdio",
         "serverName": "millwright",
-        "command": "cncsim",
-        "args": [
-          "mcp"
-        ]
+        "command": "cncsim-mcp",
+        "args": []
       },
       "auth": {
         "strategy": "none"

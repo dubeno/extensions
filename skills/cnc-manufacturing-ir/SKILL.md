@@ -1,6 +1,6 @@
 ---
 name: cnc-manufacturing-ir
-description: 从 STEP、图纸、工艺单和机床资料构建、校验并门禁 Manufacturing IR 加工中间表示。当需要在特征识别、工艺规划、CAM、DFM 或报价之前统一加工信息，或检查加工信息是否齐全可继续时使用本技能。
+description: 从 STEP、图纸、工艺单和机床资料构建、校验并门禁 Manufacturing IR 加工中间表示。当需要在特征识别、工艺规划、CAM、DFM 或报价之前统一加工信息，或检查加工信息是否齐全可继续时使用本技能。 中文触发词：加工信息、加工中间表示、结构化加工信息、信息门禁、加工数据校验。
 triggers:
   - 加工信息
   - 加工中间表示

@@ -1,6 +1,6 @@
 ---
 name: cnc-feature-recognition
-description: 从 CAD 几何中确定性地识别制造特征，并带上面 ID 和实测参数。当需要从 STEP 或 B-rep 文件中提取孔、腔、槽、台阶、凸台、圆角、倒角用于工艺规划或 DFM 时使用本技能。
+description: 从 CAD 几何中确定性地识别制造特征，并带上面 ID 和实测参数。当需要从 STEP 或 B-rep 文件中提取孔、腔、槽、台阶、凸台、圆角、倒角用于工艺规划或 DFM 时使用本技能。 中文触发词：特征识别、孔识别、腔体识别、槽识别、几何特征提取、B-rep 识别。
 triggers:
   - 特征识别
   - 孔识别

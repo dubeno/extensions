@@ -71,11 +71,17 @@ python scripts/install_capabilities.py \
 
 脚本会做三件事：
 
-1. 把 12 个技能和 4 个插件复制到 `<config-dir>/skills/<name>/SKILL.md`，OpenCode 按目录自动发现。
-2. 合并 7 个本地 MCP 服务配置到 `<config-dir>/opencode.json` 的 `mcp` 字段，已存在的其他配置会保留。
+1. 把 12 个技能和 4 个插件复制到 `<config-dir>/skills/<name>/SKILL.md`，OpenCode 按目录自动发现。每个技能的 description 末尾包含中文触发词，OpenCode 的技能列表会直接暴露这些触发词。
+2. 合并 7 个本地 MCP 服务配置到 `<config-dir>/opencode.json` 的 `mcp` 字段，已存在的其他配置会保留。目录条目带 `protocol` 时会一并写入，`fabrouter` 与 `build123d-mcp` 使用 `2026-07-28` 协议握手。
 3. 带上 `--workspace` 时，把 `plugins/` 复制到工作区根目录，把技能复制到 `<workspace>/.opencode/skills/`，让技能文档里的 `python plugins/...` 命令可以直接运行。
 
-注意：MCP 服务本身需要先安装对应命令。`cad-mcp-server` 需要 Node.js 26+，`build123d-mcp` 和 `fabrouter` 需要 `uv`，`freecad-mcp` 需要 FreeCAD，`millwright` 需要 Go 构建，`cnc-gate` 需要单独克隆安装。脚本会打印每个服务检测到的命令，未检测到的会标注。
+Millwright 的 `cncsim mcp` 使用 LSP 风格的 Content-Length 帧格式，而 OpenCode 使用换行分隔 JSON-RPC。`scripts/cncsim_mcp_bridge.py` 负责双向转换，远端安装时把 `/usr/local/bin/cncsim-mcp` 指向该桥接脚本，目录中的 millwright 命令已改为 `cncsim-mcp`。
+
+注意：MCP 服务本身需要先安装对应命令。`cad-mcp-server` 需要 Node.js 26+，`build123d-mcp` 和 `fabrouter` 需要 `uv`，`freecad-mcp` 需要 FreeCAD，`millwright` 需要 Go 构建，`cnc-gate` 需要单独克隆安装。多租户沙箱运行时，uv 工具与 Node 26 必须放在全局可读执行路径，例如 `/opt/snail/uvshare` 与 `/usr/local/bin`，不能留在 `/root` 下，否则沙箱高 UID 进程会报权限拒绝。脚本会打印每个服务检测到的命令，未检测到的会标注。
+
+## 运行状态
+
+2026-12-30 已在蜗牛 Agent 远端沙箱环境完成端到端接入：共享 OpenChamber 与每个 Agent 沙箱均能发现 16 个中文技能与插件，6 个本地 MCP 服务全部连接，共 126 个工具，沙箱内确定性插件可由普通沙箱 UID 执行。真实模型对话还需要为 OpenCode 配置模型 API Key。
 
 ## 设计原则
 

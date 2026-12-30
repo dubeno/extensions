@@ -226,6 +226,7 @@
             "kind": { "const": "stdio" },
             "serverName": { "type": "string", "minLength": 1 },
             "command": { "type": "string", "minLength": 1 },
+            "protocol": { "type": "string", "minLength": 1 },
             "args": {
               "type": "array",
               "items": { "type": "string" },

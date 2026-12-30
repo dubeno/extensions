@@ -1,6 +1,6 @@
 ---
 name: cnc-ir
-description: 对 CNC 输入文件计算指纹、生成带显式未知项的 Manufacturing IR 骨架，并执行就绪门禁校验。当需要在任何 CNC 推理之前整理输入或检查加工信息是否齐全时通过 scripts/mfg_ir.py 调用本插件。
+description: 对 CNC 输入文件计算指纹、生成带显式未知项的 Manufacturing IR 骨架，并执行就绪门禁校验。当需要在任何 CNC 推理之前整理输入或检查加工信息是否齐全时通过 scripts/mfg_ir.py 调用本插件。 中文触发词：加工信息整理、文件指纹、输入校验、IR 校验。
 triggers:
   - 加工信息整理
   - 文件指纹

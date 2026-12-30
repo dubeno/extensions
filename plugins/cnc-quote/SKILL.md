@@ -1,6 +1,6 @@
 ---
 name: cnc-quote
-description: 基于 Manufacturing IR 执行本地 DFM 规则检查并计算透明的 CNC 参考成本区间。当需要快速检查零件可制造性、给出数量阶梯参考价或解释成本驱动项时使用本插件。
+description: 基于 Manufacturing IR 执行本地 DFM 规则检查并计算透明的 CNC 参考成本区间。当需要快速检查零件可制造性、给出数量阶梯参考价或解释成本驱动项时使用本插件。 中文触发词：本地 DFM、快速估价、成本区间、阶梯报价、加工费用估算。
 triggers:
   - 本地 DFM
   - 快速估价

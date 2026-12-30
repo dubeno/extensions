@@ -1,6 +1,6 @@
 ---
 name: cnc-process-planning
-description: 为棱柱类零件的三轴立式 CNC 铣削制定加工工艺方案。当 Manufacturing IR 已就绪，需要确定装夹次数、基准、工序顺序、刀具选择或切削参数时使用本技能。
+description: 为棱柱类零件的三轴立式 CNC 铣削制定加工工艺方案。当 Manufacturing IR 已就绪，需要确定装夹次数、基准、工序顺序、刀具选择或切削参数时使用本技能。 中文触发词：工艺规划、加工方案、工艺设计、装夹方案、刀具选择、工序编排。
 triggers:
   - 工艺规划
   - 加工方案

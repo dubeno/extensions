@@ -17,6 +17,7 @@
     "mcp"
   ],
   "popularityRank": 60,
+  "installHint": "先安装 uv，然后执行：uv tool install fabrouter",
   "notes": "Apache-2.0，alpha 阶段。内置成本模型是参考区间，只经过真实即时报价校验，不是有约束力的报价，必须按本车间费率校准。本地模式可以执行 CadQuery 和 build123d 代码，托管模式不能。",
   "connectionOptions": [
     {
@@ -25,10 +26,9 @@
       "transport": {
         "kind": "stdio",
         "serverName": "fabrouter",
-        "command": "uvx",
-        "args": [
-          "fabrouter"
-        ]
+        "command": "fabrouter",
+        "args": [],
+        "protocol": "2026-07-28"
       },
       "auth": {
         "strategy": "none"

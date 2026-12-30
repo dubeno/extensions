@@ -61,11 +61,22 @@ def install_skills(config_dir: Path, workspace: Path | None) -> list[str]:
                 plugins_target,
                 ignore=shutil.ignore_patterns(".*"),
             )
-        for entry in sorted(SKILLS_DIR.iterdir()):
-            if entry.is_dir() and (entry / "SKILL.md").is_file():
-                _copy_tree(entry, workspace / ".opencode" / "skills" / entry.name)
+        for base in (SKILLS_DIR, PLUGINS_DIR):
+            if not base.is_dir():
+                continue
+            for entry in sorted(base.iterdir()):
+                if entry.is_dir() and (entry / "SKILL.md").is_file():
+                    _copy_tree(entry, workspace / ".opencode" / "skills" / entry.name)
 
     return installed
+
+
+def _resolve_command(command: str) -> str:
+    if shutil.which(command) is not None:
+        return command
+    if command == "python" and shutil.which("python3") is not None:
+        return "python3"
+    return command
 
 
 def _mcp_entry(entry: dict[str, Any], include_hosted: bool) -> dict[str, Any] | None:
@@ -80,11 +91,14 @@ def _mcp_entry(entry: dict[str, Any], include_hosted: bool) -> dict[str, Any] | 
         args = transport.get("args", [])
         if not command:
             return None
-        return {
+        mcp_entry: dict[str, Any] = {
             "type": "local",
-            "command": [command, *args],
-            "enabled": True,
+            "command": [_resolve_command(command), *args],
         }
+        protocol = transport.get("protocol")
+        if isinstance(protocol, str) and protocol:
+            mcp_entry["protocol"] = protocol
+        return mcp_entry
     if kind == "shttp":
         if not include_hosted:
             return None
@@ -111,6 +125,15 @@ def write_opencode_config(config_dir: Path, include_hosted: bool = False) -> dic
     mcp = config.get("mcp")
     if not isinstance(mcp, dict):
         mcp = {}
+    servers = mcp.get("servers") if isinstance(mcp.get("servers"), dict) else {}
+    for key in list(mcp.keys()):
+        if key in {"servers", "timeout"}:
+            continue
+        value = mcp[key]
+        if isinstance(value, dict) and value.get("type") in {"local", "remote"}:
+            servers.setdefault(key, value)
+            mcp.pop(key, None)
+    mcp["servers"] = servers
 
     added: dict[str, str] = {}
     for path in sorted(CATALOG_DIR.glob("*.json")):
@@ -124,15 +147,17 @@ def write_opencode_config(config_dir: Path, include_hosted: bool = False) -> dic
             {},
         )
         config_key = transport.get("serverName") or entry_id
-        mcp[config_key] = mcp_entry
         command = mcp_entry.get("command")
         if command:
             executable = shutil.which(command[0])
             if executable is None:
-                added[config_key] = f"{' '.join(command)} (未检测到 {command[0]}，启动前需安装)"
-            else:
-                added[config_key] = " ".join(command)
+                servers.pop(config_key, None)
+                added[config_key] = f"{' '.join(command)} (未检测到 {command[0]}，已跳过)"
+                continue
+            servers[config_key] = mcp_entry
+            added[config_key] = " ".join(command)
         else:
+            servers[config_key] = mcp_entry
             added[config_key] = str(mcp_entry.get("url"))
 
     config["mcp"] = mcp

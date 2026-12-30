@@ -1,6 +1,6 @@
 ---
 name: cad-modeling-build123d
-description: 用 build123d 和 Open CASCADE 以代码方式创建或修改参数化 CAD 模型，用于夹具、毛坯、测试件和工程图。当需要按尺寸生成三维几何或构造评测用标准件时使用本技能。
+description: 用 build123d 和 Open CASCADE 以代码方式创建或修改参数化 CAD 模型，用于夹具、毛坯、测试件和工程图。当需要按尺寸生成三维几何或构造评测用标准件时使用本技能。 中文触发词：参数化建模、CAD 建模、生成三维模型、生成 STEP、夹具建模、毛坯建模。
 triggers:
   - 参数化建模
   - CAD 建模

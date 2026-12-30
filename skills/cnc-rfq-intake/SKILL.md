@@ -1,6 +1,6 @@
 ---
 name: cnc-rfq-intake
-description: 接收并初审 CNC 客户询盘。当客户发来 STEP、PDF 图纸、DXF、工艺单或询价邮件，询问零件能不能做、缺什么信息、该报多少钱时使用本技能。
+description: 接收并初审 CNC 客户询盘。当客户发来 STEP、PDF 图纸、DXF、工艺单或询价邮件，询问零件能不能做、缺什么信息、该报多少钱时使用本技能。 中文触发词：CNC 询盘、客户询价、接收询盘、报价前审核、询盘初审、客户咨询。
 triggers:
   - CNC 询盘
   - 客户询价
