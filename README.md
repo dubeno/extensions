@@ -58,6 +58,25 @@ entries = list_integration_catalog_models(mcp=True)
 
 技能和插件通过 `npm run build` 编译清单，README 目录通过 `python scripts/sync_extensions.py` 刷新。
 
+## 接入 OpenCode 工作台
+
+能力库本身只是仓库，要让 OpenCode 或 OpenChamber 的代理真正看到技能和 MCP 工具，需要安装到 OpenCode 配置目录：
+
+```bash
+# 安装到个人全局配置，并把项目副本放进工作区
+python scripts/install_capabilities.py \
+  --config-dir ~/.config/opencode \
+  --workspace /path/to/workspace
+```
+
+脚本会做三件事：
+
+1. 把 12 个技能和 4 个插件复制到 `<config-dir>/skills/<name>/SKILL.md`，OpenCode 按目录自动发现。
+2. 合并 7 个本地 MCP 服务配置到 `<config-dir>/opencode.json` 的 `mcp` 字段，已存在的其他配置会保留。
+3. 带上 `--workspace` 时，把 `plugins/` 复制到工作区根目录，把技能复制到 `<workspace>/.opencode/skills/`，让技能文档里的 `python plugins/...` 命令可以直接运行。
+
+注意：MCP 服务本身需要先安装对应命令。`cad-mcp-server` 需要 Node.js 26+，`build123d-mcp` 和 `fabrouter` 需要 `uv`，`freecad-mcp` 需要 FreeCAD，`millwright` 需要 Go 构建，`cnc-gate` 需要单独克隆安装。脚本会打印每个服务检测到的命令，未检测到的会标注。
+
 ## 设计原则
 
 - 确定性：几何、切削参数、G 代码检查都交给工具计算，模型只负责调度和解释。
