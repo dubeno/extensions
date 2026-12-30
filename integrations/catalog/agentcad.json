@@ -1,0 +1,39 @@
+{
+  "id": "agentcad",
+  "name": "AgentCAD",
+  "description": "面向 AI 代理的 CAD 命令行与 MCP 服务：运行 build123d 脚本、导出 STEP、渲染 PNG、计算几何指标、校验并对比版本差异。",
+  "categories": [
+    "cad",
+    "manufacturing"
+  ],
+  "docsUrl": "https://github.com/jdilla1277/agentcad",
+  "iconBg": "#111827",
+  "keywords": [
+    "cad",
+    "build123d",
+    "step",
+    "mcp",
+    "validation"
+  ],
+  "popularityRank": 80,
+  "installHint": "先安装 Python 包：python -m pip install \"agentcad[mcp]\"",
+  "notes": "默认运行时为 build123d，CadQuery 是可选兼容扩展。Apache-2.0，仅本地执行。",
+  "connectionOptions": [
+    {
+      "id": "python",
+      "provider": "mcp",
+      "transport": {
+        "kind": "stdio",
+        "serverName": "agentcad",
+        "command": "python",
+        "args": [
+          "-m",
+          "agentcad.mcp"
+        ]
+      },
+      "auth": {
+        "strategy": "none"
+      }
+    }
+  ]
+}

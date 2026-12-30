@@ -1,1 +1,4 @@
-../marketplaces/openhands-extensions.json
+{
+  "name": "snail-manufacturing",
+  "source": "../marketplaces/snail-manufacturing.json"
+}

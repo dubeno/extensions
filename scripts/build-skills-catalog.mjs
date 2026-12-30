@@ -18,19 +18,19 @@ const MARKETPLACES_DIR = join(__dirname, "..", "marketplaces");
 const SKILL_SOURCE_PREFIX = "./skills/";
 
 /**
- * Categories for skill entries, consumed by the agent-canvas /skills facet rail.
+ * Categories for skill entries, consumed by capability library hosts.
  *
- * Distinct from the `category` on marketplace *plugin* entries, which serves Claude Code marketplace browsing and keeps its own values.
+ * Distinct from the `category` on marketplace *plugin* entries, which serves
+ * marketplace browsing and keeps its own values.
  */
 export const SKILL_CATEGORY_IDS = [
-  "automations",
-  "environment",
-  "code-hosting",
+  "cad",
+  "drawing",
+  "process",
+  "cam",
+  "verification",
+  "estimation",
   "agent-authoring",
-  "code-quality",
-  "integrations",
-  "writing",
-  "design",
   "other",
 ];
 

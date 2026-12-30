@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Keep the OpenHands extensions registry in sync.
+"""Keep the Snail Agent capability library in sync.
 
 Four sync tasks, runnable individually or all at once:
 
@@ -96,7 +96,7 @@ def load_marketplaces() -> list[dict]:
     mps: list[dict] = []
     for mp_file in sorted(MARKETPLACES_DIR.glob("*.json")):
         try:
-            with open(mp_file) as f:
+            with open(mp_file, encoding="utf-8") as f:
                 data = json.load(f)
         except (json.JSONDecodeError, OSError) as exc:
             print(f"[warning] skipping {mp_file.name}: {exc}", file=sys.stderr)
@@ -141,7 +141,7 @@ def collect_needed_commands() -> list[CommandSpec]:
             skill_md = skill_dir / "SKILL.md"
             if not skill_md.is_file():
                 continue
-            meta = parse_frontmatter(skill_md.read_text())
+            meta = parse_frontmatter(skill_md.read_text(encoding="utf-8"))
             desc = str(meta.get("description", ""))
             for trigger in slash_triggers(meta):
                 # Replace colons with dashes for cross-platform filename compatibility
@@ -158,7 +158,7 @@ def sync_commands(*, check: bool) -> list[str]:
         expected = build_command_content(spec.description)
         cmd_path = spec.path
         if cmd_path.is_file():
-            existing = cmd_path.read_text()
+            existing = cmd_path.read_text(encoding="utf-8")
             if existing == expected:
                 continue
             is_auto = CMD_MARKER in existing or any(m in existing for m in _LEGACY_CMD_MARKERS)
@@ -180,7 +180,7 @@ def sync_commands(*, check: bool) -> list[str]:
 
         if not check:
             cmd_path.parent.mkdir(parents=True, exist_ok=True)
-            cmd_path.write_text(expected)
+            cmd_path.write_text(expected, encoding="utf-8")
 
     return problems
 
@@ -222,7 +222,7 @@ def _get_slash_commands(source: str) -> list[str]:
     if not skill_md.is_file():
         _slash_cmd_cache[source] = []
         return []
-    meta = parse_frontmatter(skill_md.read_text())
+    meta = parse_frontmatter(skill_md.read_text(encoding="utf-8"))
     result = slash_triggers(meta)
     _slash_cmd_cache[source] = result
     return result
@@ -242,10 +242,11 @@ def _format_marketplace_section(mp: dict) -> list[str]:
     if mp_desc:
         lines.append(mp_desc)
         lines.append("")
-    lines.append(f"**{len(plugins)} extensions** ({skill_count} skills, {plugin_count} plugins)")
+    lines.append(f"**{len(plugins)} 个扩展**（{skill_count} 个技能，{plugin_count} 个插件）")
     lines.append("")
-    lines.append("| Name | Type | Description | Commands |")
-    lines.append("|------|------|-------------|----------|")
+    lines.append("| 名称 | 类型 | 说明 | 命令 |")
+    lines.append("|------|------|------|------|")
+    type_labels = {"skill": "技能", "plugin": "插件"}
     for p in sorted(plugins, key=lambda x: x["name"]):
         name = p["name"]
         etype = _entry_type(p.get("source", ""))
@@ -254,7 +255,7 @@ def _format_marketplace_section(mp: dict) -> list[str]:
             desc = desc[:MAX_DESC_LEN - 3] + "..."
         cmds = _get_slash_commands(p.get("source", ""))
         cmds_str = ", ".join(f"`{c}`" for c in cmds) if cmds else "—"
-        lines.append(f"| {name} | {etype} | {desc} | {cmds_str} |")
+        lines.append(f"| {name} | {type_labels.get(etype, etype)} | {desc} | {cmds_str} |")
 
     lines.append("")
     return lines
@@ -277,8 +278,8 @@ def generate_catalog() -> str:
     lines: list[str] = [""]
     total = sum(len(mp.get("plugins", [])) for mp in mps)
     lines.append(
-        f"This repository contains **{len(mps)} marketplace(s)** "
-        f"with **{total} extensions** ({total_skills} skills, {total_plugins} plugins)."
+        f"本仓库包含 **{len(mps)} 个市场**，共 **{total} 个扩展**"
+        f"（{total_skills} 个技能，{total_plugins} 个插件）。"
     )
     lines.append("")
 
@@ -292,7 +293,7 @@ def sync_catalog(*, check: bool) -> list[str]:
     if not README_PATH.is_file():
         return ["README.md not found"]
 
-    readme = README_PATH.read_text()
+    readme = README_PATH.read_text(encoding="utf-8")
     if CATALOG_BEGIN not in readme or CATALOG_END not in readme:
         return [
             f"README.md missing catalog markers ({CATALOG_BEGIN} / {CATALOG_END}). "
@@ -311,7 +312,7 @@ def sync_catalog(*, check: bool) -> list[str]:
     if check:
         return ["README.md catalog section is out of date"]
 
-    README_PATH.write_text(before + new_catalog + after)
+    README_PATH.write_text(before + new_catalog + after, encoding="utf-8")
     return []
 
 
@@ -461,7 +462,7 @@ ALL_SYNCS = {
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Keep the OpenHands extensions registry in sync.",
+        description="Keep the Snail Agent capability library in sync.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=__doc__,
     )
@@ -520,3 +521,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+

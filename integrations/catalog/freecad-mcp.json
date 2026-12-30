@@ -1,0 +1,38 @@
+{
+  "id": "freecad-mcp",
+  "name": "FreeCAD Robust MCP",
+  "description": "把 MCP 代理连接到运行中的 FreeCAD 会话：参数化 Part 和 PartDesign 建模、导入导出 STEP 与 STL、检查刀路和设置 CAM 任务。",
+  "categories": [
+    "cad",
+    "cam",
+    "manufacturing"
+  ],
+  "docsUrl": "https://github.com/spkane/freecad-addon-robust-mcp-server",
+  "iconBg": "#2563EB",
+  "keywords": [
+    "freecad",
+    "cad",
+    "cam",
+    "toolpath",
+    "step",
+    "mcp"
+  ],
+  "popularityRank": 70,
+  "installHint": "安装 FreeCAD 1.0.2+ 和 Robust MCP Bridge 插件，然后运行：python -m pip install --upgrade freecad-robust-mcp && freecad-mcp --pair-bridge",
+  "notes": "需要 FreeCAD 1.0.2+ 并加载 Robust MCP Bridge 插件。桥接会以当前 FreeCAD 用户权限执行 Python，只连接可信本地客户端。CAM 仿真是近似结果，不能证明机床安全。Apache-2.0。",
+  "connectionOptions": [
+    {
+      "id": "local",
+      "provider": "mcp",
+      "transport": {
+        "kind": "stdio",
+        "serverName": "freecad",
+        "command": "freecad-mcp",
+        "args": []
+      },
+      "auth": {
+        "strategy": "none"
+      }
+    }
+  ]
+}

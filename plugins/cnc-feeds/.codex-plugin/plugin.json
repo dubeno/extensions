@@ -1,0 +1,19 @@
+{
+  "name": "cnc-feeds",
+  "version": "0.1.0",
+  "description": "Deterministic milling, drilling, and chamfering feeds and speeds calculator with power, feed, spindle, and tool-deflection limit clamps.",
+  "author": {
+    "name": "Snail Agent",
+    "email": "contact@snail-agent.local"
+  },
+  "homepage": "https://github.com/dubeno/extensions",
+  "repository": "https://github.com/dubeno/extensions",
+  "license": "MIT",
+  "keywords": [
+    "cnc",
+    "feeds-and-speeds",
+    "milling",
+    "machining",
+    "cutting-data"
+  ]
+}

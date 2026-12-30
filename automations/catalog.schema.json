@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/OpenHands/extensions/automations/catalog.schema.json",
+  "$id": "https://github.com/dubeno/extensions/automations/catalog.schema.json",
   "title": "AutomationCatalogEntry",
   "description": "Strict schema for automations/catalog/<id>/manifest.json. Mirrors automations/index.d.ts. An entry carries the card metadata Agent Canvas renders plus, optionally, the extension-owned setup contract for that automation. It states only what varies between automations, and states each of those things once: anything the host can derive from another field is absent by design.",
   "type": "object",
@@ -516,3 +516,4 @@
     }
   }
 }
+

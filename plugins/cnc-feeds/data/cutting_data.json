@@ -1,0 +1,97 @@
+{
+  "schema": "snail.cutting_data.v1",
+  "disclaimer": "Handbook starting values for rough planning only. Verify against tool supplier data, machine capabilities, and a qualified machinist before cutting metal.",
+  "source_notes": [
+    "Surface speeds and chip loads are consolidated handbook ranges informed by popular machinist references such as Swarf, Sienci, Harvey Tool, and Niagara Cutter tables.",
+    "Al6061-T6: 500-800 SFM finishing, 3-6 thou per tooth for 3/8 inch and smaller endmills in e.g. Swarf/Sienci tables.",
+    "Al7075-T6: 400-700 SFM, feed per tooth around 2-5 thou for small endmills.",
+    "AISI 1018 mild steel: 200-300 SFM HSS, 300-500 SFM carbide; chip load roughly 1-3 thou for small carbide endmills.",
+    "AISI 304 stainless: 100-200 SFM HSS, 150-300 SFM carbide; lower chip loads and higher work hardening.",
+    "Kienzle specific cutting force constants are typical published ranges for these alloys; they are not certified material test data."
+  ],
+  "tools": {
+    "flat_endmill": {
+      "default_ae_pct_d": 0.5,
+      "default_ap_pct_d": 0.5,
+      "chip_thinning_cap": 2.0,
+      "uses_chip_thinning": true,
+      "deflection_model": "cantilever"
+    },
+    "ball_endmill": {
+      "default_ae_pct_d": 0.08,
+      "default_ap_pct_d": 0.05,
+      "chip_thinning_cap": 2.0,
+      "uses_chip_thinning": true,
+      "deflection_model": "cantilever"
+    },
+    "chamfer": {
+      "default_ae_pct_d": 0.5,
+      "default_ap_pct_d": 0.25,
+      "chip_thinning_cap": 2.0,
+      "uses_chip_thinning": true,
+      "deflection_model": "cantilever"
+    },
+    "drill": {
+      "default_ae_pct_d": 1.0,
+      "default_ap_pct_d": 0.5,
+      "chip_thinning_cap": 1.0,
+      "uses_chip_thinning": false,
+      "deflection_model": "none"
+    }
+  },
+  "machine_defaults": {
+    "spindle_efficiency": 0.85,
+    "power_safety_factor": 1.25,
+    "tool_modulus_gpa": 200,
+    "max_spindle_rpm": 12000,
+    "max_feed_mm_min": 5000,
+    "max_spindle_power_kw": 7.5,
+    "max_deflection_um": 25.0
+  },
+  "materials": {
+    "al6061-t6": {
+      "display_name": "Aluminium 6061-T6",
+      "aliases": ["al6061", "6061", "6061-t6", "al-6061-t6"],
+      "sfm_low": 400,
+      "sfm_high": 800,
+      "sfm_default": 600,
+      "feed_per_tooth_pct_d": 0.012,
+      "kc1_1_mpa": 700,
+      "mc": 0.25,
+      "density_g_cm3": 2.7
+    },
+    "al7075-t6": {
+      "display_name": "Aluminium 7075-T6",
+      "aliases": ["al7075", "7075", "7075-t6", "al-7075-t6"],
+      "sfm_low": 400,
+      "sfm_high": 700,
+      "sfm_default": 550,
+      "feed_per_tooth_pct_d": 0.010,
+      "kc1_1_mpa": 850,
+      "mc": 0.26,
+      "density_g_cm3": 2.81
+    },
+    "steel-1018": {
+      "display_name": "AISI 1018 mild steel",
+      "aliases": ["1018", "aisi-1018", "c1018", "mild-steel", "low-carbon-steel"],
+      "sfm_low": 200,
+      "sfm_high": 450,
+      "sfm_default": 320,
+      "feed_per_tooth_pct_d": 0.006,
+      "kc1_1_mpa": 1700,
+      "mc": 0.25,
+      "density_g_cm3": 7.87
+    },
+    "ss304": {
+      "display_name": "AISI 304 stainless steel",
+      "aliases": ["304", "aisi-304", "sus304", "stainless-304", "stainless-steel-304"],
+      "sfm_low": 150,
+      "sfm_high": 280,
+      "sfm_default": 210,
+      "feed_per_tooth_pct_d": 0.004,
+      "kc1_1_mpa": 2350,
+      "mc": 0.23,
+      "density_g_cm3": 8.0
+    }
+  }
+}

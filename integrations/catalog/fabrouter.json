@@ -1,0 +1,49 @@
+{
+  "id": "fabrouter",
+  "name": "FabRouter",
+  "description": "本地 MCP 服务：检查 STEP 可制造性、选择工艺路线、给出带坐标的 DFM 修改建议，并为 CNC、钣金和增材工艺给出透明粗略成本估算。",
+  "categories": [
+    "manufacturing",
+    "estimation"
+  ],
+  "docsUrl": "https://github.com/FabRouter/fabrouter",
+  "iconBg": "#B45309",
+  "keywords": [
+    "dfm",
+    "step",
+    "cost",
+    "quote",
+    "manufacturing",
+    "mcp"
+  ],
+  "popularityRank": 60,
+  "notes": "Apache-2.0，alpha 阶段。内置成本模型是参考区间，只经过真实即时报价校验，不是有约束力的报价，必须按本车间费率校准。本地模式可以执行 CadQuery 和 build123d 代码，托管模式不能。",
+  "connectionOptions": [
+    {
+      "id": "local",
+      "provider": "mcp",
+      "transport": {
+        "kind": "stdio",
+        "serverName": "fabrouter",
+        "command": "uvx",
+        "args": [
+          "fabrouter"
+        ]
+      },
+      "auth": {
+        "strategy": "none"
+      }
+    },
+    {
+      "id": "hosted",
+      "provider": "mcp",
+      "transport": {
+        "kind": "shttp",
+        "url": "https://fabrouter.vbottechnologies.com/mcp"
+      },
+      "auth": {
+        "strategy": "none"
+      }
+    }
+  ]
+}

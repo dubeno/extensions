@@ -36,9 +36,9 @@ class PackageConfig:
 
 PACKAGES: tuple[PackageConfig, ...] = (
     PackageConfig(
-        name="openhands-extensions",
+        name="snail-extensions",
         pyproject=REPO_ROOT / "pyproject.toml",
-        source_roots=(REPO_ROOT / "python" / "openhands_extensions",),
+        source_roots=(REPO_ROOT / "python" / "snail_extensions",),
     ),
 )
 
@@ -486,3 +486,4 @@ def main(argv: Sequence[str] | None = None) -> int:
 
 if __name__ == "__main__":  # pragma: no cover - manual invocation
     sys.exit(main(sys.argv[1:]))
+

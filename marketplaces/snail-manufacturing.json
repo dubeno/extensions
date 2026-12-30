@@ -1,0 +1,144 @@
+{
+  "name": "snail-manufacturing",
+  "owner": {
+    "name": "Snail Agent",
+    "email": "contact@snail-agent.local"
+  },
+  "metadata": {
+    "description": "蜗牛 Agent 制造业能力库：面向 CNC 询盘、审图、工艺、CAM、G 代码验证与 DFM 报价的技能、插件和 MCP 集成。",
+    "maintainer": "Snail Agent",
+    "homepage": "https://github.com/dubeno/extensions"
+  },
+  "catalogs": {
+    "mcp": "integrations/catalog/*.json",
+    "app": "apps/catalog.json",
+    "automation": "automations/catalog/*/manifest.json"
+  },
+  "plugins": [
+    {
+      "name": "cnc-rfq-intake",
+      "source": "./skills/cnc-rfq-intake",
+      "description": "CNC 客户询盘受理与初审：文件指纹、角色分类、关键字段抽取、阻塞项识别和客户问题清单。",
+      "category": "drawing",
+      "keywords": ["CNC 询盘", "客户询价", "受理", "报价前审核"],
+      "defaultEnabled": true
+    },
+    {
+      "name": "cnc-drawing-review",
+      "source": "./skills/cnc-drawing-review",
+      "description": "工程图审阅：提取标题栏、尺寸、公差、几何公差、螺纹和粗糙度，并与 STEP 模型交叉核对。",
+      "category": "drawing",
+      "keywords": ["审图", "图纸", "公差", "GD&T", "图纸核对"],
+      "defaultEnabled": true
+    },
+    {
+      "name": "cnc-manufacturing-ir",
+      "source": "./skills/cnc-manufacturing-ir",
+      "description": "Manufacturing IR 加工中间表示：统一输入、证据规则和就绪门禁，供下游特征、工艺、CAM 和报价共用。",
+      "category": "process",
+      "keywords": ["加工信息", "加工中间表示", "信息门禁", "数据校验"],
+      "defaultEnabled": true
+    },
+    {
+      "name": "cnc-feature-recognition",
+      "source": "./skills/cnc-feature-recognition",
+      "description": "从 B-rep 几何确定性识别孔、腔、槽、台阶、圆角、倒角，带面 ID 证据和交叉验证。",
+      "category": "process",
+      "keywords": ["特征识别", "孔识别", "腔体识别", "B-rep"],
+      "defaultEnabled": true
+    },
+    {
+      "name": "cnc-process-planning",
+      "source": "./skills/cnc-process-planning",
+      "description": "三轴 CNC 铣削工艺规划：毛坯、基准、装夹、工序顺序、刀具选择和切削参数计算。",
+      "category": "process",
+      "keywords": ["工艺规划", "加工方案", "装夹", "刀具选择"],
+      "defaultEnabled": true
+    },
+    {
+      "name": "cnc-cam-programming",
+      "source": "./skills/cnc-cam-programming",
+      "description": "根据批准的工艺方案生成 CAM 刀路和后处理 G 代码，并输出可审核的刀路报告。",
+      "category": "cam",
+      "keywords": ["CAM 编程", "刀路", "后处理", "G 代码"],
+      "defaultEnabled": true
+    },
+    {
+      "name": "cnc-nc-verification",
+      "source": "./skills/cnc-nc-verification",
+      "description": "G 代码多层验证：静态检查、去除仿真、切削物理与碰撞复核、几何比对和判定语义。",
+      "category": "verification",
+      "keywords": ["G 代码验证", "程序校验", "加工仿真", "过切检查"],
+      "defaultEnabled": true
+    },
+    {
+      "name": "cnc-dfm-quote",
+      "source": "./skills/cnc-dfm-quote",
+      "description": "CNC 可制造性检查与带成本驱动项的参考价格区间，区分几何事实与价格假设。",
+      "category": "estimation",
+      "keywords": ["DFM", "可制造性", "CNC 报价", "成本估算"],
+      "defaultEnabled": true
+    },
+    {
+      "name": "cad-modeling-build123d",
+      "source": "./skills/cad-modeling-build123d",
+      "description": "用 build123d 以代码方式做参数化建模，生成夹具、毛坯、测试件和工程图并测量验证。",
+      "category": "cad",
+      "keywords": ["参数化建模", "CAD 建模", "生成 STEP", "夹具建模"]
+    },
+    {
+      "name": "cnc-benchmark-gym",
+      "source": "./skills/cnc-benchmark-gym",
+      "description": "CNC 能力链路评测用例、指标和回归门禁，覆盖图纸、特征、DFM、验证和报价。",
+      "category": "verification",
+      "keywords": ["能力评测", "评测用例", "回归测试", "危险漏检"]
+    },
+    {
+      "name": "cnc-safety-guardrails",
+      "source": "./skills/cnc-safety-guardrails",
+      "description": "所有 CNC 工作流必须遵守的安全、溯源、许可和数据保密边界。",
+      "category": "process",
+      "keywords": ["安全边界", "安全门禁", "人工确认", "数据保密"],
+      "defaultEnabled": true
+    },
+    {
+      "name": "skill-creator",
+      "source": "./skills/skill-creator",
+      "description": "蜗牛能力库技能与插件编写规范，包含目录结构、frontmatter、登记和构建流程。",
+      "category": "agent-authoring",
+      "keywords": ["新建技能", "新增插件", "能力库开发"]
+    },
+    {
+      "name": "cnc-ir",
+      "source": "./plugins/cnc-ir",
+      "description": "插件：输入文件指纹、Manufacturing IR 骨架生成与就绪校验。",
+      "category": "process",
+      "keywords": ["文件指纹", "输入校验", "IR 校验"],
+      "defaultEnabled": true
+    },
+    {
+      "name": "cnc-feeds",
+      "source": "./plugins/cnc-feeds",
+      "description": "插件：铣削、钻孔、倒角切削参数计算，带主轴、进给、功率和挠度限制截断。",
+      "category": "process",
+      "keywords": ["切削参数", "转速进给", "切削力", "刀具挠度"],
+      "defaultEnabled": true
+    },
+    {
+      "name": "cnc-verify",
+      "source": "./plugins/cnc-verify",
+      "description": "插件：G 代码静态安全检查与 STL 几何比对。",
+      "category": "verification",
+      "keywords": ["G 代码检查", "超行程检查", "过切欠切"],
+      "defaultEnabled": true
+    },
+    {
+      "name": "cnc-quote",
+      "source": "./plugins/cnc-quote",
+      "description": "插件：本地 DFM 规则与透明 CNC 参考成本区间模型。",
+      "category": "estimation",
+      "keywords": ["本地 DFM", "快速估价", "阶梯报价"],
+      "defaultEnabled": true
+    }
+  ]
+}

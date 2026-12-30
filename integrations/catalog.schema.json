@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/OpenHands/extensions/integrations/catalog.schema.json",
+  "$id": "https://github.com/dubeno/extensions/integrations/catalog.schema.json",
   "title": "IntegrationCatalogEntry",
   "description": "Strict schema for integrations/catalog/*.json. Mirrors integrations/index.d.ts and encodes the cross-field connectability rules the catalog contract depends on.",
   "type": "object",

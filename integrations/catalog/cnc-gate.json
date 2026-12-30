@@ -1,0 +1,37 @@
+{
+  "id": "cnc-gate",
+  "name": "CNC-Gate",
+  "description": "零依赖 G 代码检查器，提供 MCP 工具，检查超行程、圆弧极值、主轴与进给状态以及程序结构。",
+  "categories": [
+    "cam",
+    "verification",
+    "manufacturing"
+  ],
+  "docsUrl": "https://github.com/jokerjokerx/cnc-gate",
+  "iconBg": "#065F46",
+  "keywords": [
+    "gcode",
+    "verification",
+    "lint",
+    "safety",
+    "mcp"
+  ],
+  "popularityRank": 50,
+  "installHint": "git clone https://github.com/jokerjokerx/cnc-gate && cd cnc-gate && python -m pip install \".[mcp]\"",
+  "notes": "MIT。只做静态检查，不建模毛坯、夹具、刀具或碰撞体积，检查干净不等于机床安全认证。必须使用核对过的机床配置。",
+  "connectionOptions": [
+    {
+      "id": "none",
+      "provider": "mcp",
+      "transport": {
+        "kind": "stdio",
+        "serverName": "cncgate",
+        "command": "cncgate-mcp",
+        "args": []
+      },
+      "auth": {
+        "strategy": "none"
+      }
+    }
+  ]
+}

@@ -127,7 +127,7 @@
       "description": "Browse templates and launch one into a conversation to tailor it to your work."
     }
   },
-  "docsUrl": "https://docs.openhands.dev/openhands/usage/automations/overview",
+  "docsUrl": "https://github.com/dubeno/extensions",
   "attributes": {
     "name": { "type": "text", "label": "Name", "required": true },
     "prompt": {
@@ -182,3 +182,4 @@
   ],
   "responderIntegrationIds": ["github", "slack"]
 }
+

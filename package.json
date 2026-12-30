@@ -1,28 +1,21 @@
 {
-  "name": "@openhands/extensions",
-  "version": "0.46.0",
-  "description": "Public OpenHands extension catalogs for skills, plugins, integrations, and automation templates.",
+  "name": "@snail/extensions",
+  "version": "0.1.0",
+  "description": "Snail Agent manufacturing capability library: CAD/CAM/CNC skills, executable plugins, and MCP integration catalog.",
   "license": "MIT",
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "https://github.com/OpenHands/extensions"
+    "url": "https://github.com/dubeno/extensions"
   },
   "scripts": {
     "build:skills": "node scripts/build-skills-catalog.mjs",
     "build:integrations": "node scripts/build-integration-catalog.mjs",
     "build:automations": "node scripts/build-automation-catalog.mjs",
-    "build:vscode-app": "node apps/vscode/scripts/package.mjs",
-    "test:vscode-app": "node tests/vscode-app.test.mjs",
     "build": "npm run build:skills && npm run build:integrations && npm run build:automations"
   },
   "engines": {
     "node": ">=18.20.0"
-  },
-  "peerDependencies": {
-    "lucide-react": ">=0.400.0",
-    "react": ">=18.0.0",
-    "react-icons": ">=5.0.0"
   },
   "publishConfig": {
     "access": "public"

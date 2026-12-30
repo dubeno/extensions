@@ -1,0 +1,42 @@
+{
+  "id": "build123d-mcp",
+  "name": "build123d MCP",
+  "description": "带状态的 build123d（Open CASCADE）CAD 工具箱：执行建模代码、渲染预览、测量几何、查找孔特征，并导出 STEP、STL、SVG 或 DXF。",
+  "categories": [
+    "cad",
+    "manufacturing"
+  ],
+  "docsUrl": "https://github.com/pzfreo/build123d-mcp",
+  "iconBg": "#1D4ED8",
+  "keywords": [
+    "cad",
+    "build123d",
+    "opencascade",
+    "step",
+    "parametric",
+    "mcp"
+  ],
+  "popularityRank": 90,
+  "notes": "需要 uv。通过 stdio 本地运行，保持持久 CAD 会话。Apache-2.0。",
+  "connectionOptions": [
+    {
+      "id": "uv",
+      "provider": "mcp",
+      "transport": {
+        "kind": "stdio",
+        "serverName": "build123d",
+        "command": "uv",
+        "args": [
+          "tool",
+          "run",
+          "--python",
+          "3.12",
+          "build123d-mcp@latest"
+        ]
+      },
+      "auth": {
+        "strategy": "none"
+      }
+    }
+  ]
+}

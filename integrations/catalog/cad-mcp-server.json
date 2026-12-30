@@ -1,0 +1,39 @@
+{
+  "id": "cad-mcp-server",
+  "name": "Ottogeo CAD MCP",
+  "description": "基于 Open CASCADE 的只读 STEP B-rep 测量：检查模型、查找实体、测量壁厚和拔模角、读取 PMI，并对比两个版本差异。",
+  "categories": [
+    "cad",
+    "manufacturing"
+  ],
+  "docsUrl": "https://github.com/ottonic/cad-mcp-server",
+  "iconBg": "#0F172A",
+  "keywords": [
+    "cad",
+    "step",
+    "b-rep",
+    "opencascade",
+    "measurement",
+    "pmi"
+  ],
+  "popularityRank": 100,
+  "notes": "只读，通过 stdio 本地运行。需要 Node.js 26+ 和本地 Open CASCADE 原生组件（支持 Windows x64、macOS ARM64、Linux x64）。数值由 B-rep 几何计算，并绑定到文件 SHA-256 版本。",
+  "connectionOptions": [
+    {
+      "id": "none",
+      "provider": "mcp",
+      "transport": {
+        "kind": "stdio",
+        "serverName": "cad",
+        "command": "npx",
+        "args": [
+          "-y",
+          "cad-mcp-server"
+        ]
+      },
+      "auth": {
+        "strategy": "none"
+      }
+    }
+  ]
+}

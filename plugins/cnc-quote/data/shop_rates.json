@@ -1,0 +1,47 @@
+{
+  "schema": "snail.shop_rates.v1",
+  "currency": "CNY",
+  "calibration": "example_values",
+  "source_note": "以下为示例费率，仅用于验证模型可运行。面向客户使用前必须替换为真实车间费率、材料价格和产能数据。",
+  "rates": {
+    "machine_rate_per_hour": 180.0,
+    "setup_rate_per_hour": 150.0,
+    "programming_rate_per_hour": 200.0,
+    "programming_minutes_per_order": 45.0,
+    "setup_minutes_per_setup": 20.0,
+    "default_setup_count": 2,
+    "removal_rate_cm3_per_min": 12.0,
+    "finishing_minutes_per_1000mm2": 4.0,
+    "material_waste_factor": 1.15,
+    "handling_per_part": 8.0,
+    "packaging_per_part": 3.0,
+    "margin_pct": 25.0,
+    "range_spread_pct": 25.0
+  },
+  "materials": {
+    "al6061-t6": {
+      "display_name": "Al6061-T6",
+      "aliases": ["al6061", "6061", "6061-t6"],
+      "density_g_cm3": 2.7,
+      "price_cny_per_kg": 38.0
+    },
+    "al7075-t6": {
+      "display_name": "Al7075-T6",
+      "aliases": ["al7075", "7075", "7075-t6"],
+      "density_g_cm3": 2.81,
+      "price_cny_per_kg": 62.0
+    },
+    "steel-1018": {
+      "display_name": "AISI 1018",
+      "aliases": ["1018", "c1018", "mild-steel"],
+      "density_g_cm3": 7.87,
+      "price_cny_per_kg": 9.5
+    },
+    "ss304": {
+      "display_name": "SUS304",
+      "aliases": ["304", "sus304", "aisi-304"],
+      "density_g_cm3": 8.0,
+      "price_cny_per_kg": 32.0
+    }
+  }
+}

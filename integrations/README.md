@@ -1,80 +1,45 @@
-# Integration catalog
+# 集成目录
 
-This directory contains curated integration metadata for OpenHands clients.
-Most current entries are MCP-backed, but the schema also supports HTTP/OpenAPI
-integrations so clients can consume one source of truth.
+本目录维护蜗牛 Agent 可连接的 MCP 服务定义，当前全部聚焦 CAD、CAM、CNC 验证和可制造性估价。
 
-- `catalog/<id>.json` is the hand-authored source of truth. Add or edit an
-  integration by changing exactly one file in that directory.
-- `catalog-index.js` is generated from `catalog/*.json` so the JavaScript
-  package can statically import every individual JSON file without an aggregate
-  catalog JSON asset.
-- The Python package includes the same individual `catalog/*.json` files and
-  reads them directly.
-- `index.js` derives the `supportsMcp`/`supportsOauth` filters from the
-  canonical connection options at read time.
-- `index.d.ts` contains the public TypeScript shape.
+- `catalog/<id>.json` 是手写唯一来源，新增条目只改一个文件。
+- `catalog-index.js` 由 `npm run build:integrations` 生成，供 JavaScript 包静态导入。
+- Python 包 `snail_extensions` 读取同一批 `catalog/*.json` 文件。
+- `catalog.schema.json` 是 JSON Schema Draft 2020-12 合同，新增条目必须通过校验。
+- `index.js` 在读取时根据连接选项派生 `supportsMcp` 和 `supportsOauth`。
 
-Each integration carries its OAuth/MCP connection data directly. Do not add a
-separate provider catalog or per-language provider data.
+## 字段要求
 
-Every entry must include `docsUrl`. Marketplace input fields must explicitly
-declare both their `type` and whether they are `required`, rather than relying
-on client defaults. When connection metadata includes an `identityMapping`, it
-must also identify the external principal. These requirements keep catalogs
-actionable and prevent clients from guessing security- or UX-relevant defaults.
+- 每个条目必须有 `docsUrl`。
+- 输入字段明确写出 `type` 和是否 `required`，不依赖客户端默认值。
+- 本地 stdio 服务默认 `auth.strategy` 为 `none`，需要凭据的服务必须写清认证方式。
+- 说明 `notes` 必须写明许可证、阶段和局限，尤其是“不是报价”“不是机器安全认证”这类边界。
 
-Connection options may also carry an optional `connectionModel`. This metadata
-lets consumers distinguish the authenticated principal from the external
-resource the credential can reach:
+## 当前条目
 
-- `principalType` describes who or what authenticated.
-- `credentialScope` describes the provider boundary enforced by the credential.
-- `resourceType` and `resourceCardinality` describe whether the grant represents
-  one workspace/site/tenant or can enumerate several.
-- `selectionMode` tells clients whether the resource is known during auth,
-  selected immediately after auth, or supplied at runtime.
-- `identityMapping` contains constrained dot paths for identity values returned
-  by OAuth, access-token claims, or a provider identity endpoint.
-- `resourceDiscovery` describes a read-only endpoint used to enumerate resources
-  when one grant covers several of them.
+- `cad-mcp-server`：只读 STEP B-rep 测量、壁厚、拔模角、PMI、版本差异
+- `build123d-mcp`：参数化建模、预览、测量、多格式导出
+- `agentcad`：CAD 脚本执行、STEP 导出、指标和版本差异校验
+- `freecad-mcp`：连接运行中的 FreeCAD 会话，建模和 CAM 任务设置
+- `fabrouter`：DFM 检查、工艺选择和参考成本区间
+- `cnc-gate`：G 代码静态检查
+- `millwright`：材料去除仿真、切削物理与碰撞检查
 
-These fields are descriptive; they never broaden the scopes enforced by the
-provider credential. Consumers must not claim resource-level isolation when a
-provider token is only account- or tenant-scoped.
-
-Consumers should use the read functions exported by the package:
+## 使用示例
 
 ```js
 import {
   getIntegrationCatalogEntry,
   listIntegrationCatalog,
-} from "@openhands/extensions/integrations";
+} from "@snail/extensions/integrations";
 
 const catalog = listIntegrationCatalog();
 const entry = getIntegrationCatalogEntry(catalog[0].id);
 ```
 
-## Migration from the MCP catalog
+```python
+from snail_extensions import list_integration_catalog_models
 
-This catalog replaces the experimental `@openhands/extensions/mcps` export.
-The MCP-only `mcps/` directory has been renamed to `integrations/`, and the
-old package exports were removed rather than kept as aliases.
-
-- Import `INTEGRATION_CATALOG` from `@openhands/extensions/integrations`
-  instead of `MCP_CATALOG` from `@openhands/extensions/mcps`.
-- Read serializable logo metadata from each `IntegrationCatalogEntry` (`logoUrl`,
-  `iconBg`, and `iconColor`) instead of importing React-specific logo maps.
-- Use `IntegrationCatalogEntry` instead of `McpCatalogEntry`.
-- Read MCP configuration from `entry.connectionOptions[]`. Direct MCP entries
-  have `provider: "mcp"` and a `transport`; entries may expose multiple
-  options such as `id: "oauth"` for a hosted OAuth MCP endpoint and `id:
-"api"` for an API-key or stdio fallback. The first option is the preferred
-  default.
-- Automation catalog entries now use `requiredIntegrationIds` instead of
-  `requiredMcpIds`.
-
-The `mcps` API was intentionally broken because it was pre-release and had not
-been adopted as a stable public surface.
-
-The catalog intentionally stores only serializable data, including language-agnostic logo URLs and optional presentation colors. Client applications can render those fields directly while keeping any purely UI-specific styling local.
+for item in list_integration_catalog_models(mcp=True):
+    print(item.id)
+```

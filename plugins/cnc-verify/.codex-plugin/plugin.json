@@ -1,0 +1,19 @@
+{
+  "name": "cnc-verify",
+  "version": "0.1.0",
+  "description": "Zero-dependency G-code static verification and STL geometry comparison for pre-machine checks.",
+  "author": {
+    "name": "Snail Agent",
+    "email": "contact@snail-agent.local"
+  },
+  "homepage": "https://github.com/dubeno/extensions",
+  "repository": "https://github.com/dubeno/extensions",
+  "license": "MIT",
+  "keywords": [
+    "cnc",
+    "gcode",
+    "verification",
+    "stl",
+    "geometry-compare"
+  ]
+}
