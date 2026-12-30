@@ -10,7 +10,9 @@ python plugins/cnc-verify/scripts/verify_gcode.py part.nc --profile plugins/cnc-
 
 检查项：含 G17 圆弧极值计算的行程边界、进给缺失或超上限、切削时主轴状态、主轴超上限、主轴旋转时换刀、快移进入毛坯、快移低于安全高度、不支持的 G 代码。
 
-局限：只支持 Fanuc 风格子集，假定工件坐标系偏移为零，不建模夹具和刀柄碰撞，不建模加减速。
+词法守卫：`#` 宏变量、`=` 赋值、`[]` 表达式、`*` 与 `/` 运算、不支持的地址字（例如 Q、U、V、W、A、B、C）、不支持的 M 代码、未闭合或嵌套的括号注释、非整数 G/M 代码（例如 G90.1）都会判 `FAIL`，错误规则分别是 `MACRO_OR_EXPRESSION_UNSUPPORTED`、`UNSUPPORTED_ADDRESS`、`UNBALANCED_COMMENT`、`INVALID_CODE_FORMAT`。同一行的 `(...)` 注释会从任意位置剥离，注释前后的代码都会解析，不会再出现注释后指令被吞掉的情况。
+
+局限：只支持 Fanuc 风格子集，假定工件坐标系偏移为零，不建模夹具和刀柄碰撞，不建模加减速，快移只检查终点不检查中间路径，`G43` 刀长补偿不修正 Z。
 
 ### CNC-Gate（MIT，可选）
 
@@ -51,7 +53,7 @@ make build
 python plugins/cnc-verify/scripts/compare_geometry.py --target target.stl --simulated sim.stl --tolerance-mm 0.05
 ```
 
-退出码：0 通过，1 失败，2 输入错误，3 不确定。要判通过必须有布尔求差结果。没有布尔引擎时只能输出 `UNKNOWN`，并附采样距离统计作为证据。
+退出码：0 通过，1 失败，2 输入错误，3 不确定。要判通过必须有布尔求差结果。没有布尔引擎时只能输出 `UNKNOWN`，并附采样距离统计作为证据。报告同时输出 `volume_delta_mm3` 与 `sampled_misleading`：当体积差超过 `max_volume_mm3` 而采样最大距离看起来干净时，`sampled_misleading` 为 `true`，采样结果不能采信。
 
 ## 指标
 
@@ -75,3 +77,9 @@ python plugins/cnc-verify/scripts/compare_geometry.py --target target.stl --simu
 8. 漏工序导致腔体没有加工出来。
 9. 过切穿透目标底面。
 10. 未知 G 代码可能改变模态状态。
+11. 宏变量赋值或参数引用，例如 `#1=50`、`G0 X#1 Y20`。
+12. 同一行括号注释后跟指令，例如 `(move) G0 X40 Y40`。
+13. 未闭合括号注释或非整数 G 代码，例如 `G90.1`。
+14. 不支持的地址字出现在运动行中，例如 `G1 X10 Q5`。
+
+以上样本已固化在 `tests/test_cnc_plugins.py` 中，修改验证器后必须全部通过。

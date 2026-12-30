@@ -23,7 +23,7 @@ from pathlib import Path
 from typing import Any
 
 TOOL = "compare_geometry.py"
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 SCHEMA_NAME = "snail.geometry_compare.v1"
 MAX_SAMPLES = 300
 MAX_TRIANGLES_FOR_DISTANCE = 1200
@@ -171,6 +171,13 @@ def sampled_distance(
     points: list[tuple[float, float, float]] = []
     for tri in sample_triangles:
         points.extend(tri)
+        points.append(
+            (
+                (tri[0][0] + tri[1][0] + tri[2][0]) / 3.0,
+                (tri[0][1] + tri[1][1] + tri[2][1]) / 3.0,
+                (tri[0][2] + tri[1][2] + tri[2][2]) / 3.0,
+            )
+        )
     if not points:
         return {"samples": 0, "max_mm": None, "mean_mm": None, "p95_mm": None}
     stride = max(1, len(points) // MAX_SAMPLES)
@@ -257,6 +264,12 @@ def main(argv: list[str] | None = None) -> int:
         boolean_result, boolean_reason = try_boolean_compare(args.target, args.simulated)
 
     sampled = sampled_distance(simulated_tris, target_tris)
+    volume_delta_mm3 = abs(target_stats["volume_mm3"] - sim_stats["volume_mm3"])
+    sampled_misleading = bool(
+        volume_delta_mm3 > args.max_volume_mm3
+        and sampled.get("max_mm") is not None
+        and float(sampled["max_mm"]) <= args.tolerance_mm
+    )
 
     layers: dict[str, Any] = {
         "mesh_stats": {
@@ -267,7 +280,12 @@ def main(argv: list[str] | None = None) -> int:
             "status": "EVIDENCE_ONLY",
             "tolerance_mm": args.tolerance_mm,
             "result": sampled,
-            "note": "Sampled distance is not a substitute for boolean overcut and undercut volumes.",
+            "volume_delta_mm3": round(volume_delta_mm3, 3),
+            "misleading": sampled_misleading,
+            "note": (
+                "Sampled distance is not a substitute for boolean overcut and undercut volumes."
+                + (" Volume delta exceeds max_volume_mm3 while sampled distance looks clean; treat sampling as unreliable." if sampled_misleading else "")
+            ),
         },
         "boolean_volume": {
             "status": "PASS" if boolean_result and max(boolean_result["overcut_mm3"], boolean_result["undercut_mm3"]) <= args.max_volume_mm3 else ("FAIL" if boolean_result else "UNKNOWN"),
@@ -298,10 +316,13 @@ def main(argv: list[str] | None = None) -> int:
         "evidence": {
             "sampled_max_mm": sampled["max_mm"],
             "sampled_p95_mm": sampled["p95_mm"],
+            "volume_delta_mm3": round(volume_delta_mm3, 3),
+            "sampled_misleading": sampled_misleading,
         },
         "notes": [
             "PASS requires boolean overcut and undercut volumes within max_volume_mm3.",
             "Sampled distance alone is UNKNOWN evidence.",
+            "Volume delta can contradict clean sampled distance; never treat sampled 0.0 as PASS.",
             "Requires independent simulation and human sign-off.",
         ],
         "not_a_certification": True,

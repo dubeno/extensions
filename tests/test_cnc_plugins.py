@@ -223,6 +223,7 @@ class GcodeVerificationTests(unittest.TestCase):
             "FEED_LIMIT": "G21 G90 G0 Z20\nS8000 M3\nG1 X10 Y10 Z0 F99999\nM5\nM30\n",
             "SPINDLE_LIMIT": "G21 G90 G0 Z20\nS99999 M3\nM5\nM30\n",
             "UNKNOWN_GCODE": "G21 G90 G0 Z20\nG77 X10\nM30\n",
+            "UNKNOWN_MCODE": "G21 G90 G0 Z20\nM99\nM30\n",
         }
         for expected_rule, code in cases.items():
             with self.subTest(rule=expected_rule):
@@ -230,6 +231,89 @@ class GcodeVerificationTests(unittest.TestCase):
                 self.assertEqual(code_result, 1, payload)
                 rules = {item["rule"] for item in payload["errors"]}
                 self.assertIn(expected_rule, rules)
+
+    def test_macro_variable_fails_closed(self):
+        code = "\n".join(
+            [
+                "G21 G90 G0 Z20",
+                "#1=50",
+                "G0 X#1 Y20",
+                "M30",
+            ]
+        )
+        code_result, payload = self._verify(code)
+        self.assertEqual(code_result, 1, payload)
+        self.assertEqual(payload["verdict"], "FAIL")
+        rules = {item["rule"] for item in payload["errors"]}
+        self.assertIn("MACRO_OR_EXPRESSION_UNSUPPORTED", rules)
+        self.assertTrue(payload["strict_lexical_guard"])
+
+    def test_macro_inline_expression_fails_closed(self):
+        code = "\n".join(
+            [
+                "G21 G91 G0 Z20",
+                "G0 X[#1+#2] Y20",
+                "M30",
+            ]
+        )
+        code_result, payload = self._verify(code)
+        self.assertEqual(code_result, 1, payload)
+        rules = {item["rule"] for item in payload["errors"]}
+        self.assertIn("MACRO_OR_EXPRESSION_UNSUPPORTED", rules)
+
+    def test_inline_comment_preserves_trailing_code(self):
+        code = "\n".join(
+            [
+                "G21 G90 G0 Z20",
+                "(move) G0 X40. Y40. Z-2.",
+                "M30",
+            ]
+        )
+        code_result, payload = self._verify(code)
+        self.assertEqual(code_result, 1, payload)
+        rules = {item["rule"] for item in payload["errors"]}
+        self.assertIn("RAPID_INTO_STOCK", rules)
+        points = [item.get("point") for item in payload["errors"] if item["rule"] == "RAPID_INTO_STOCK"]
+        self.assertTrue(any(p and abs(p[0] - 40.0) < 1e-6 and abs(p[1] - 40.0) < 1e-6 for p in points), points)
+
+    def test_comments_between_words_still_parse(self):
+        code = "\n".join(
+            [
+                "(setup) G21 G90 G0 Z20",
+                "G0 X10 (travel) Y10 Z5",
+                "S8000 M3",
+                "G1 Z-1.0 F200",
+                "G1 X60.0 Y10.0 F800",
+                "G0 Z20.0",
+                "M5",
+                "M30",
+            ]
+        )
+        code_result, payload = self._verify(code)
+        self.assertEqual(code_result, 0, payload)
+        self.assertEqual(payload["verdict"], "PASS")
+        self.assertFalse(any(item["rule"] == "UNPARSED_TOKEN" for item in payload["errors"]))
+
+    def test_unknown_address_fails_closed(self):
+        code = "G21 G90 G0 Z20\nG1 X10 Q5 F200\nM30\n"
+        code_result, payload = self._verify(code)
+        self.assertEqual(code_result, 1, payload)
+        rules = {item["rule"] for item in payload["errors"]}
+        self.assertIn("UNSUPPORTED_ADDRESS", rules)
+
+    def test_non_integer_gcode_fails_closed(self):
+        code = "G21 G90.1 G0 Z20\nM30\n"
+        code_result, payload = self._verify(code)
+        self.assertEqual(code_result, 1, payload)
+        rules = {item["rule"] for item in payload["errors"]}
+        self.assertIn("INVALID_CODE_FORMAT", rules)
+
+    def test_unbalanced_comment_fails_closed(self):
+        code = "G21 G90 G0 Z20\nG0 X10 (oops Y10\nM30\n"
+        code_result, payload = self._verify(code)
+        self.assertEqual(code_result, 1, payload)
+        rules = {item["rule"] for item in payload["errors"]}
+        self.assertIn("UNBALANCED_COMMENT", rules)
 
     def test_compare_without_boolean_is_unknown(self):
         def tetra(path: Path, dx: float = 0.0) -> None:
